@@ -78,7 +78,7 @@ export default function PropertyTypes() {
   };
 
   return (
-    <section className="py-32 bg-white overflow-hidden">
+    <section className="py-20 md:py-28 lg:py-32 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-16 text-center lg:text-left">
           <motion.h2 
@@ -103,7 +103,7 @@ export default function PropertyTypes() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.05 }}
-              className="flex-none w-[180px] md:w-[220px] snap-start"
+              className="flex-none w-[65vw] max-w-[220px] sm:w-[180px] md:w-[220px] snap-start"
             >
               <Link to="/hotels" className="group cursor-pointer block">
                 <div className="relative aspect-[4/5] rounded-2xl overflow-hidden mb-5 shadow-sm transition-shadow hover:shadow-xl">

@@ -3,9 +3,9 @@ import { Apple, Play, QrCode } from 'lucide-react';
 
 export default function AppDownloadSection() {
   return (
-    <section className="py-32 bg-white px-4 sm:px-6 lg:px-8">
+    <section className="py-20 md:py-28 lg:py-32 bg-white px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <div className="bg-[#fafafc] rounded-[60px] overflow-hidden p-12 md:p-24 flex flex-col md:flex-row items-center justify-between gap-16 border border-slate-100">
+        <div className="bg-[#fafafc] rounded-3xl sm:rounded-[40px] md:rounded-[60px] overflow-hidden p-6 sm:p-12 md:p-24 flex flex-col md:flex-row items-center justify-between gap-10 md:gap-16 border border-slate-100">
           {/* Left Content */}
           <div className="flex-1 space-y-10">
             <div className="space-y-6">
@@ -81,7 +81,7 @@ export default function AppDownloadSection() {
                 whileInView={{ opacity: 1, x: 0, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.4 }}
-                className="absolute -bottom-10 -right-6 md:-right-10 bg-white p-6 rounded-[32px] shadow-2xl border border-slate-100 max-w-[200px]"
+                className="absolute -bottom-6 right-0 sm:-bottom-8 sm:-right-4 md:-bottom-10 md:-right-10 bg-white p-4 sm:p-6 rounded-2xl sm:rounded-[32px] shadow-2xl border border-slate-100 w-full max-w-[200px]"
               >
                 <span className="inline-block bg-slate-950 text-white text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full mb-3">
                   New Deal

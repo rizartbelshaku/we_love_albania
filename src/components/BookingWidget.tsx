@@ -12,7 +12,7 @@ export default function BookingWidget({ currentThemeClass, defaultDestination }:
       initial={{ opacity: 0, scale: 0.95, x: 20 }}
       animate={{ opacity: 1, scale: 1, x: 0 }}
       transition={{ delay: 0.4, duration: 0.8 }}
-      className="bg-white/95 backdrop-blur-md rounded-3xl p-6 shadow-2xl border border-white/20 w-full max-w-[320px] mx-auto"
+      className="bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-6 shadow-2xl border border-white/20 w-full max-w-full sm:max-w-[320px] mx-auto"
     >
       <div className="space-y-4">
         <div className="text-slate-900 mb-6 font-sans">

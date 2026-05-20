@@ -46,6 +46,10 @@ Projekti është krijuar fillimisht në **Google AI Studio**:
 | `index.html` | Titull: "My Google AI Studio App" (mund të përditësohet) |
 | `.env.example` | `GEMINI_API_KEY`, `APP_URL`, `GOOGLE_MAPS_PLATFORM_KEY` |
 | `metadata.json` | Emër, përshkrim, `MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API` |
+| `netlify.toml` | Build: `npm run build`, publish: `dist/` (hosting Netlify) |
+| `public/_redirects` | SPA fallback: `/*` → `/index.html` (kopjohet në `dist/` nga Vite) |
+
+**Netlify / SPA:** Pa `_redirects`, URL si `/cities/elbasan` (refresh ose `<a href>`) kthen 404 nga serveri. Me rregullin e mësipërm, React Router trajton rrugën.
 
 ---
 
@@ -74,8 +78,11 @@ we-love-albania/
 ├── tsconfig.json
 ├── metadata.json
 ├── README.md
+├── netlify.toml
 ├── .env.example
 ├── PROJECT.md          ← ky dokument
+├── public/
+│   └── _redirects      # SPA fallback për Netlify
 └── src/
     ├── main.tsx        # Entry: StrictMode + App
     ├── App.tsx         # Router, Navbar, Footer, ScrollToTop
@@ -369,6 +376,16 @@ Tekst në anglisht; përshkrim produkte hospitality B2B.
 - `@keyframes zoom-slow`
 - `@keyframes float` + `.animate-float`
 - `.hide-scrollbar` — fsheh scrollbar në karusele
+
+### Mobile dhe responsive (2026)
+
+- **Viewport:** `viewport-fit=cover` në `index.html` për notch / safe area; `theme-color` për shfletues mobil.
+- **Trupi:** `overflow-x: clip` në `index.css` për të shmangur scroll horizontal nga elemente të gjerë.
+- **Navbar:** `padding-top: env(safe-area-inset-top)` që përmbajtja të mos futet nën status bar.
+- **Footer:** `padding-bottom` me `max(2rem, env(safe-area-inset-bottom))` për home indicator.
+- **MapSection:** nën `lg`, layout kolone me lartësi të lirë (jo `h-screen` i dyfishtë që fshte listën e qyteteve); `IntersectionObserver` me `root: null` në mobile dhe me kolonën scroll në desktop; markerat me sipërfaqe prekjeje më të madhe (`min 44px`).
+- **Hero Home:** `100svh`, kontrolle slider me margin nga buzët dhe safe area; tituj dhe stats me `py`/`text` më të përshtatshëm për ekrane të vogla; përshkrimet e statistikave të dukshme pa hover në mobile.
+- **Karusela (HotelPricing, PropertyTypes):** gjerësi kartash me `vw` + `max-w` për scroll horizontal të lexueshëm.
 
 ### Paleta e përgjithshme
 

@@ -46,7 +46,7 @@ export default function CityDetail() {
   return (
     <div className="bg-white">
       {/* City Hero */}
-      <section className="relative h-[70vh] flex items-end overflow-hidden">
+      <section className="relative min-h-[55svh] h-[65svh] sm:h-[70vh] flex items-end overflow-hidden">
         <img
           src={city.heroImage}
           alt={city.name}
@@ -55,7 +55,7 @@ export default function CityDetail() {
         />
         <div className={`absolute inset-0 bg-gradient-to-t ${city.themeColor || 'from-slate-950'} via-slate-950/20 to-transparent`} />
         
-        <div className="relative z-10 max-w-7xl mx-auto px-4 pb-16 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 pb-10 sm:pb-16 w-full pt-24">
           <Link to="/" className="inline-flex items-center space-x-2 text-white/80 hover:text-white mb-8 transition-colors">
             <ArrowLeft className="w-4 h-4" />
             <span className="text-sm font-bold uppercase tracking-wider">Back to exploring</span>
@@ -64,7 +64,7 @@ export default function CityDetail() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <h1 className="text-5xl md:text-7xl font-black text-white mb-4 tracking-tighter uppercase whitespace-nowrap">
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-white mb-4 tracking-tighter uppercase break-words">
               {city.name}
             </h1>
             <p className="text-lg md:text-xl text-white/90 font-bold max-w-2xl uppercase tracking-widest leading-none">
@@ -88,10 +88,10 @@ export default function CityDetail() {
 
             {/* Attractions */}
             <section id="attractions">
-              <div className="flex items-center justify-between mb-10">
-                <h2 className="text-3xl font-black text-slate-900 tracking-tight">Tourist Attractions</h2>
-                <div className="h-1 flex-1 mx-8 bg-slate-100 rounded-full" />
-                <Camera className="w-8 h-8 text-blue-600" />
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-10">
+                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight shrink-0">Tourist Attractions</h2>
+                <div className="hidden sm:block h-1 flex-1 mx-8 bg-slate-100 rounded-full min-w-0" />
+                <Camera className="w-8 h-8 text-blue-600 shrink-0 sm:ml-0" />
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {city.attractions.map((attr, i) => (
@@ -181,7 +181,7 @@ export default function CityDetail() {
 
           {/* Sidebar */}
           <div className="lg:col-span-1">
-            <div className="sticky top-32 space-y-12">
+            <div className="lg:sticky lg:top-28 space-y-8 lg:space-y-12">
               {/* Booking Widget (formerly Map area) */}
               <BookingWidget 
                 currentThemeClass={

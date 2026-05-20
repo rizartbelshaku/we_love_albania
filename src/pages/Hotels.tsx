@@ -18,13 +18,13 @@ export default function Hotels() {
   });
 
   return (
-    <div className="pt-32 pb-24 bg-white min-h-screen">
+    <div className="pt-28 sm:pt-32 pb-24 bg-white min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header Section */}
         <div className="flex flex-col items-center text-center mb-20 gap-10">
           <div className="space-y-4">
-            <h1 className="text-6xl md:text-8xl font-display font-black text-slate-950 tracking-tighter">
+            <h1 className="text-4xl sm:text-6xl md:text-8xl font-display font-black text-slate-950 tracking-tighter">
               Hotels
             </h1>
             <p className="text-slate-500 font-medium text-lg max-w-xl mx-auto leading-relaxed">

@@ -22,7 +22,7 @@ export default function HotelDetail() {
   }
 
   return (
-    <div className="pt-24 pb-20 bg-white min-h-screen">
+    <div className="pt-28 sm:pt-32 pb-16 sm:pb-20 bg-white min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Gallery Section */}
@@ -82,25 +82,27 @@ export default function HotelDetail() {
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-12">
             <div>
-              <div className="flex items-center space-x-2 mb-4">
-                <div className="bg-blue-600 text-white px-3 py-1 rounded-lg text-sm font-black">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-2 mb-4">
+                <div className="bg-blue-600 text-white px-3 py-1 rounded-lg text-sm font-black shrink-0">
                   {hotel.type}
                 </div>
-                <div className="flex items-center text-yellow-400">
+                <div className="flex flex-wrap items-center text-yellow-400 gap-x-0.5">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className={`w-4 h-4 ${i < Math.floor(hotel.rating / 2) ? 'fill-current' : 'opacity-30'}`} />
                   ))}
                   <span className="ml-2 text-slate-400 text-sm font-bold">{hotel.rating} / 10 Excellent</span>
                 </div>
               </div>
-              <h1 className="text-4xl md:text-5xl font-display font-black text-slate-950 mb-6 tracking-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-black text-slate-950 mb-6 tracking-tight break-words">
                 {hotel.name}
               </h1>
-              <div className="flex items-center text-slate-500 font-medium mb-8">
-                <MapPin className="w-5 h-5 mr-2 text-blue-600" />
-                <span>{hotel.city}, Albania</span>
-                <span className="mx-3 text-slate-300">|</span>
-                <button className="text-blue-600 font-bold hover:underline">Show on map</button>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-slate-500 font-medium mb-8">
+                <span className="flex items-center min-w-0">
+                  <MapPin className="w-5 h-5 mr-2 text-blue-600 shrink-0" />
+                  <span className="truncate">{hotel.city}, Albania</span>
+                </span>
+                <span className="hidden sm:inline text-slate-300">|</span>
+                <button type="button" className="text-blue-600 font-bold hover:underline shrink-0">Show on map</button>
               </div>
               <p className="text-lg text-slate-600 leading-relaxed font-medium">
                 {hotel.description}
