@@ -2,8 +2,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { cities } from '../data/cities';
 import { useState, useEffect } from 'react';
 import { ChevronRight } from 'lucide-react';
-
-const MAP_IMAGE = '/src/assets/images/albania_stylized_3d_map_1779182790276.png';
+import stylizedMapImage from '../assets/images/albania_stylized_3d_map_1779182790276.png';
 
 interface MapCoordinate {
   x: number;
@@ -95,7 +94,7 @@ export default function MapSection() {
               className="relative w-full h-full"
             >
               <img 
-                src={MAP_IMAGE} 
+                src={stylizedMapImage} 
                 className="w-full h-full object-contain filter drop-shadow-[0_35px_35px_rgba(0,0,0,0.15)]"
                 alt="3D Albania Map"
                 referrerPolicy="no-referrer"
