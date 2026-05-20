@@ -1,0 +1,6 @@
+{
+  "name": "We Love Albania",
+  "description": "A premium tourism platform showcasing the beauty, culture, and attractions of Albania's most stunning cities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
