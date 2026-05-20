@@ -40,10 +40,10 @@ export default function Navbar() {
   return (
     <motion.nav
       style={{ backgroundColor, color: textColor, boxShadow: shadow }}
-      className="fixed top-0 left-0 right-0 z-50 transition-colors duration-300 backdrop-blur-sm pt-[env(safe-area-inset-top,0px)]"
+      className="fixed top-0 left-0 right-0 z-50 transition-colors duration-300 backdrop-blur-sm pt-safe-top"
       id="navbar"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-nav-safe">
         <div className="flex justify-between items-center h-20">
           <Link to="/" className="flex items-center space-x-2 group">
             <Palmtree className="w-8 h-8 group-hover:rotate-12 transition-transform" style={{ color: themeAccent }} />
@@ -77,9 +77,13 @@ export default function Navbar() {
           {/* Mobile menu button */}
           <div className="md:hidden flex items-center">
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-md hover:bg-gray-100 transition-colors"
+              className="p-2.5 -mr-0.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md transition-colors hover:bg-black/5 active:bg-black/10 touch-manipulation"
               id="mobile-menu-toggle"
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
+              aria-label={isOpen ? 'Close menu' : 'Open menu'}
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -92,7 +96,7 @@ export default function Navbar() {
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden bg-white text-blue-900 border-t border-gray-100"
+          className="md:hidden bg-white text-blue-900 border-t border-gray-100 pb-safe-bottom max-h-[min(70vh,calc(100dvh-5rem))] overflow-y-auto overscroll-contain"
           id="mobile-menu"
         >
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">

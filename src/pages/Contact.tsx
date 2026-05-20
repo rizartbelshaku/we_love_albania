@@ -11,7 +11,7 @@ export default function Contact() {
   };
 
   return (
-    <div className="min-h-screen pt-28 sm:pt-32 pb-16 sm:pb-20 bg-slate-50">
+    <div className="min-h-screen pt-page-under-nav pb-16 sm:pb-20 bg-slate-50">
       <div className="max-w-7xl mx-auto px-4">
         <div className="text-center mb-16">
           <motion.h1 

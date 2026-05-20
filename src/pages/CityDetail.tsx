@@ -55,7 +55,7 @@ export default function CityDetail() {
         />
         <div className={`absolute inset-0 bg-gradient-to-t ${city.themeColor || 'from-slate-950'} via-slate-950/20 to-transparent`} />
         
-        <div className="relative z-10 max-w-7xl mx-auto px-4 pb-10 sm:pb-16 w-full pt-24">
+        <div className="relative z-10 max-w-7xl mx-auto px-nav-safe pb-10 sm:pb-16 w-full pt-page-under-nav-tight">
           <Link to="/" className="inline-flex items-center space-x-2 text-white/80 hover:text-white mb-8 transition-colors">
             <ArrowLeft className="w-4 h-4" />
             <span className="text-sm font-bold uppercase tracking-wider">Back to exploring</span>
