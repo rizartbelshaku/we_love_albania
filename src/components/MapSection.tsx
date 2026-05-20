@@ -18,6 +18,7 @@ const CITY_COORDS: Record<string, MapCoordinate> = {
   saranda: { x: 50, y: 88, labelOffset: { x: 0, y: 60 } },
   gjirokaster: { x: 58, y: 78, labelOffset: { x: 80, y: 40 } },
   korca: { x: 72, y: 66, labelOffset: { x: 60, y: -60 } },
+  tepelena: { x: 42, y: 72, labelOffset: { x: -90, y: 24 } },
 };
 
 function useIsLargeScreen() {
@@ -127,11 +128,13 @@ export default function MapSection() {
               {cities.map((city) => {
                 const coords = CITY_COORDS[city.id] || { x: 50, y: 50 };
                 const isActive = activeCity === city.id;
+                const labelOffset = coords.labelOffset;
+                const showCityLabel = Boolean(labelOffset) && (isLargeScreen ? isActive : true);
 
                 return (
                   <div
                     key={city.id}
-                    className="absolute"
+                    className={`absolute ${isActive ? 'z-30' : 'z-20'}`}
                     style={{ left: `${coords.x}%`, top: `${coords.y}%` }}
                   >
                     <motion.button
@@ -145,25 +148,25 @@ export default function MapSection() {
                       />
 
                       <AnimatePresence>
-                        {isActive && coords.labelOffset && (
+                        {showCityLabel && labelOffset && (
                           <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: Math.abs(coords.labelOffset.y) }}
+                            initial={isLargeScreen ? { opacity: 0, height: 0 } : false}
+                            animate={{ opacity: 1, height: Math.abs(labelOffset.y) }}
                             exit={{ opacity: 0 }}
-                            className="absolute z-10 pointer-events-none"
+                            className={`absolute z-10 ${isLargeScreen ? 'pointer-events-none' : 'pointer-events-auto'}`}
                             style={{
                               width: '1px',
                               background: 'rgba(15, 23, 42, 0.4)',
                               left: '50%',
-                              bottom: coords.labelOffset.y < 0 ? '100%' : 'auto',
-                              top: coords.labelOffset.y > 0 ? '100%' : 'auto',
-                              transformOrigin: coords.labelOffset.y < 0 ? 'bottom' : 'top',
+                              bottom: labelOffset.y < 0 ? '100%' : 'auto',
+                              top: labelOffset.y > 0 ? '100%' : 'auto',
+                              transformOrigin: labelOffset.y < 0 ? 'bottom' : 'top',
                             }}
                           >
                             <div
-                              className={`absolute whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-950 text-white text-[10px] font-black uppercase tracking-widest shadow-xl
-                              ${coords.labelOffset.y < 0 ? 'bottom-full mb-2' : 'top-full mt-2'}
-                              ${coords.labelOffset.x < 0 ? 'right-0' : 'left-0'}
+                              className={`absolute px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-lg bg-slate-950 text-white text-[9px] sm:text-[10px] font-black uppercase tracking-widest shadow-xl text-center leading-tight max-w-[min(46vw,9.5rem)] whitespace-normal sm:max-w-none sm:whitespace-nowrap
+                              ${labelOffset.y < 0 ? 'bottom-full mb-2' : 'top-full mt-2'}
+                              ${labelOffset.x < 0 ? 'right-0' : 'left-0'}
                             `}
                             >
                               {city.name}
