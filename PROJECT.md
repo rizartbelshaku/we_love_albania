@@ -46,6 +46,10 @@ Projekti është krijuar fillimisht në **Google AI Studio**:
 | `index.html` | Titull: "My Google AI Studio App" (mund të përditësohet) |
 | `.env.example` | `GEMINI_API_KEY`, `APP_URL`, `GOOGLE_MAPS_PLATFORM_KEY` |
 | `metadata.json` | Emër, përshkrim, `MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API` |
+| `netlify.toml` | Build: `npm run build`, publish: `dist/` (hosting Netlify) |
+| `public/_redirects` | SPA fallback: `/*` → `/index.html` (kopjohet në `dist/` nga Vite) |
+
+**Netlify / SPA:** Pa `_redirects`, URL si `/cities/elbasan` (refresh ose `<a href>`) kthen 404 nga serveri. Me rregullin e mësipërm, React Router trajton rrugën.
 
 ---
 
@@ -74,8 +78,11 @@ we-love-albania/
 ├── tsconfig.json
 ├── metadata.json
 ├── README.md
+├── netlify.toml
 ├── .env.example
 ├── PROJECT.md          ← ky dokument
+├── public/
+│   └── _redirects      # SPA fallback për Netlify
 └── src/
     ├── main.tsx        # Entry: StrictMode + App
     ├── App.tsx         # Router, Navbar, Footer, ScrollToTop

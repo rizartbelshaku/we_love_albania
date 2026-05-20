@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { cities } from '../data/cities';
 import { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import stylizedMapImage from '../assets/images/albania_stylized_3d_map_1779182790276.png';
 
@@ -207,13 +208,13 @@ export default function MapSection() {
               <p className="text-slate-600 text-base sm:text-lg leading-relaxed mb-6 sm:mb-8 max-w-sm mx-auto">
                 {city.description}
               </p>
-              <a
-                href={`/cities/${city.id}`}
+              <Link
+                to={`/cities/${city.id}`}
                 className="inline-flex items-center space-x-2 text-slate-950 font-bold uppercase tracking-widest text-xs border-b border-slate-950 pb-1 hover:opacity-70 transition-opacity touch-manipulation py-2"
               >
                 <span>Read Story</span>
                 <ChevronRight className="w-4 h-4" />
-              </a>
+              </Link>
             </div>
           </div>
         ))}

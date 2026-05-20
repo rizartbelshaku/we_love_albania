@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown, MapPin, Compass, Waves, ChevronRight, ChevronLeft, Camera } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { cities } from '../data/cities';
 import CityCard from '../components/CityCard';
 import BookingWidget from '../components/BookingWidget';
@@ -126,15 +127,15 @@ export default function Home() {
                     {currentCity.tagline}. {currentCity.description.split('.')[0]}.
                   </p>
                   <div className="flex items-center justify-center lg:justify-start space-x-6">
-                    <a
-                      href={`/cities/${currentCity.id}`}
-                      className={`group ${currentThemeClass} text-white px-8 py-3 rounded-full font-bold text-sm transition-all shadow-xl flex items-center space-x-3 overflow-hidden relative`}
+                    <Link
+                      to={`/cities/${currentCity.id}`}
+                      className={`group ${currentThemeClass} text-white px-8 py-3 rounded-full font-bold text-sm transition-all shadow-xl flex items-center space-x-3 overflow-hidden relative touch-manipulation`}
                     >
                       <span className="relative z-10">Discover More</span>
                       <div className="relative z-10 flex items-center justify-center w-6 h-6 rounded-full bg-white/20 group-hover:bg-black/10 transition-colors">
                         <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                       </div>
-                    </a>
+                    </Link>
                   </div>
                 </motion.div>
               </AnimatePresence>
