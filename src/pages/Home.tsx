@@ -101,7 +101,7 @@ export default function Home() {
           </motion.div>
         </AnimatePresence>
 
-        <div className="relative z-10 h-full w-full flex items-start px-4 sm:px-12 lg:px-24 pt-24 pb-28 sm:pt-32 sm:pb-24 md:pt-48 md:pb-16">
+        <div className="relative z-10 h-full w-full flex items-start px-hero-safe pt-hero-under-nav pb-28 sm:pb-24 md:pb-16">
           <div className="w-full flex flex-col lg:flex-row items-start justify-between gap-8 sm:gap-12 lg:gap-24">
             <div className="max-w-2xl w-full lg:text-left text-center">
               <AnimatePresence mode="wait">

@@ -44,4 +44,82 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
+  /*
+   * Real iOS / Android (notch, island, curved corners): DevTools mobile emulation
+   * often uses safe-area = 0, so layout looks fine there but breaks on hardware.
+   * Use plain CSS env() here — Tailwind arbitrary classes can misparse commas inside env().
+   */
+  .pt-safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .pb-safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* Hero text block: same visual rhythm as old pt-24 / sm:pt-32 / md:pt-48, plus status bar */
+  .pt-hero-under-nav {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 6rem);
+  }
+  @media (min-width: 640px) {
+    .pt-hero-under-nav {
+      padding-top: calc(env(safe-area-inset-top, 0px) + 8rem);
+    }
+  }
+  @media (min-width: 768px) {
+    .pt-hero-under-nav {
+      padding-top: calc(env(safe-area-inset-top, 0px) + 12rem);
+    }
+  }
+
+  /* Match previous px-4 / sm:px-12 / lg:px-24 but never inside horizontal safe areas */
+  .px-hero-safe {
+    padding-left: max(1rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  }
+  @media (min-width: 640px) {
+    .px-hero-safe {
+      padding-left: max(3rem, env(safe-area-inset-left, 0px));
+      padding-right: max(3rem, env(safe-area-inset-right, 0px));
+    }
+  }
+  @media (min-width: 1024px) {
+    .px-hero-safe {
+      padding-left: max(6rem, env(safe-area-inset-left, 0px));
+      padding-right: max(6rem, env(safe-area-inset-right, 0px));
+    }
+  }
+
+  /* Default pages that used pt-28 / sm:pt-32 under fixed navbar */
+  .pt-page-under-nav {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 7rem);
+  }
+  @media (min-width: 640px) {
+    .pt-page-under-nav {
+      padding-top: calc(env(safe-area-inset-top, 0px) + 8rem);
+    }
+  }
+
+  /* City detail hero used pt-24 */
+  .pt-page-under-nav-tight {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 6rem);
+  }
+
+  /* Navbar inner gutters: align with max-w-7xl px-4 sm:px-6 lg:px-8 */
+  .px-nav-safe {
+    padding-left: max(1rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  }
+  @media (min-width: 640px) {
+    .px-nav-safe {
+      padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+      padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+    }
+  }
+  @media (min-width: 1024px) {
+    .px-nav-safe {
+      padding-left: max(2rem, env(safe-area-inset-left, 0px));
+      padding-right: max(2rem, env(safe-area-inset-right, 0px));
+    }
+  }
 }
