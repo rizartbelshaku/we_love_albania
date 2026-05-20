@@ -19,6 +19,16 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
+
+  /*
+   * Chrome on many Samsung / Pixel devices reports safe-area-inset-top as 0 even when
+   * the page draws edge-to-edge under the status bar. max() gives a sane minimum.
+   * iPhone still wins: max(1.25rem, 47px) = 47px.
+   */
+  :root {
+    --safe-top-effective: max(1.25rem, env(safe-area-inset-top, 0px));
+    --safe-bottom-effective: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  }
 }
 
 @keyframes zoom-slow {
@@ -51,24 +61,24 @@
    * Use plain CSS env() here — Tailwind arbitrary classes can misparse commas inside env().
    */
   .pt-safe-top {
-    padding-top: env(safe-area-inset-top, 0px);
+    padding-top: var(--safe-top-effective);
   }
   .pb-safe-bottom {
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-bottom: var(--safe-bottom-effective);
   }
 
   /* Hero text block: same visual rhythm as old pt-24 / sm:pt-32 / md:pt-48, plus status bar */
   .pt-hero-under-nav {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 6rem);
+    padding-top: calc(var(--safe-top-effective) + 6rem);
   }
   @media (min-width: 640px) {
     .pt-hero-under-nav {
-      padding-top: calc(env(safe-area-inset-top, 0px) + 8rem);
+      padding-top: calc(var(--safe-top-effective) + 8rem);
     }
   }
   @media (min-width: 768px) {
     .pt-hero-under-nav {
-      padding-top: calc(env(safe-area-inset-top, 0px) + 12rem);
+      padding-top: calc(var(--safe-top-effective) + 12rem);
     }
   }
 
@@ -92,17 +102,17 @@
 
   /* Default pages that used pt-28 / sm:pt-32 under fixed navbar */
   .pt-page-under-nav {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 7rem);
+    padding-top: calc(var(--safe-top-effective) + 7rem);
   }
   @media (min-width: 640px) {
     .pt-page-under-nav {
-      padding-top: calc(env(safe-area-inset-top, 0px) + 8rem);
+      padding-top: calc(var(--safe-top-effective) + 8rem);
     }
   }
 
   /* City detail hero used pt-24 */
   .pt-page-under-nav-tight {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 6rem);
+    padding-top: calc(var(--safe-top-effective) + 6rem);
   }
 
   /* Navbar inner gutters: align with max-w-7xl px-4 sm:px-6 lg:px-8 */

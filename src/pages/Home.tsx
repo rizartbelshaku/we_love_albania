@@ -78,7 +78,10 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Slider Section */}
-      <section className="relative min-h-[100svh] h-[100svh] overflow-hidden bg-slate-900" id="hero">
+      <section
+        className="relative flex flex-col min-h-[100svh] overflow-hidden bg-slate-900 lg:h-[100svh] lg:max-h-[100svh]"
+        id="hero"
+      >
         <AnimatePresence mode="wait">
           <motion.div
             key={currentCity.id}
@@ -101,8 +104,8 @@ export default function Home() {
           </motion.div>
         </AnimatePresence>
 
-        <div className="relative z-10 h-full w-full flex items-start px-hero-safe pt-hero-under-nav pb-28 sm:pb-24 md:pb-16">
-          <div className="w-full flex flex-col lg:flex-row items-start justify-between gap-8 sm:gap-12 lg:gap-24">
+        <div className="relative z-10 flex flex-1 flex-col min-h-0 w-full px-hero-safe pt-hero-under-nav pb-6 sm:pb-10 lg:h-full lg:pb-24 md:pb-16">
+          <div className="w-full flex flex-col lg:flex-row lg:flex-1 items-start justify-between gap-6 sm:gap-8 lg:gap-24 min-h-0">
             <div className="max-w-2xl w-full lg:text-left text-center">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -120,10 +123,10 @@ export default function Home() {
                   >
                     Explore Albania
                   </motion.span>
-                  <h2 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black text-white mb-6 tracking-tighter drop-shadow-2xl uppercase leading-tight">
+                  <h2 className="text-[clamp(1.85rem,9vw,2.5rem)] sm:text-5xl md:text-7xl lg:text-8xl font-black text-white mb-4 sm:mb-6 tracking-tighter drop-shadow-2xl uppercase leading-[1.05] sm:leading-tight">
                     {currentCity.name}
                   </h2>
-                  <p className="text-lg md:text-xl text-white font-medium mb-10 max-w-2xl lg:mx-0 mx-auto drop-shadow-md leading-relaxed opacity-90">
+                  <p className="text-base sm:text-lg md:text-xl text-white font-medium mb-6 sm:mb-10 max-w-2xl lg:mx-0 mx-auto drop-shadow-md leading-relaxed opacity-90">
                     {currentCity.tagline}. {currentCity.description.split('.')[0]}.
                   </p>
                   <div className="flex items-center justify-center lg:justify-start space-x-6">
@@ -145,30 +148,30 @@ export default function Home() {
               <BookingWidget currentThemeClass={currentThemeClass} />
             </div>
           </div>
-        </div>
 
-        {/* Slider Controls */}
-        <div className="absolute bottom-6 right-4 left-4 sm:left-auto sm:bottom-10 sm:right-10 md:bottom-12 md:right-12 z-20 flex items-center justify-end sm:justify-start space-x-3 sm:space-x-4 pb-[max(0.25rem,env(safe-area-inset-bottom))]">
-          <div className="flex flex-col items-end mr-3 sm:mr-6 shrink-0">
-            <span className="text-white/50 text-[10px] font-black tracking-widest uppercase mb-1">Destination</span>
-            <span className="text-base sm:text-xl md:text-2xl font-black tracking-tighter text-white">
-              0{currentSlide + 1} <span className="opacity-30">/</span> 0{sliderCities.length}
+        {/* Slider controls: in document flow on mobile so they never overlap the booking card; absolute only on lg */}
+        <div className="relative z-20 mt-4 flex w-full shrink-0 items-center justify-center gap-3 pb-safe-bottom pt-2 lg:absolute lg:bottom-10 lg:right-10 lg:left-auto lg:mt-0 lg:w-auto lg:justify-end lg:px-0 lg:pb-[max(0.25rem,env(safe-area-inset-bottom,0px))] lg:pt-0">
+          <div className="flex flex-col items-center sm:items-end mr-0 sm:mr-6 shrink-0 text-center sm:text-right">
+            <span className="text-white/70 text-[10px] font-black tracking-widest uppercase mb-1">Destination</span>
+            <span className="text-lg sm:text-xl md:text-2xl font-black tracking-tighter text-white tabular-nums">
+              0{currentSlide + 1} <span className="opacity-40">/</span> 0{sliderCities.length}
             </span>
           </div>
-          <button 
+          <button
             onClick={prevSlide}
             type="button"
-            className="p-3 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full border border-white/20 text-white hover:bg-white hover:text-slate-900 transition-all backdrop-blur-md touch-manipulation"
+            className="p-3 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full border border-white/30 text-white hover:bg-white hover:text-slate-900 transition-all backdrop-blur-md touch-manipulation"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
-          <button 
+          <button
             onClick={nextSlide}
             type="button"
             className={`p-3 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-white text-slate-900 hover:text-white ${currentThemeClass} transition-all shadow-xl group touch-manipulation`}
           >
             <ChevronRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
           </button>
+        </div>
         </div>
 
         <motion.div
