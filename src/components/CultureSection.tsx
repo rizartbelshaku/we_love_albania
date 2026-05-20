@@ -5,7 +5,7 @@ export default function CultureSection() {
   return (
     <section className="py-32 bg-[#fafaf9] px-4">
       <div className="max-w-7xl mx-auto">
-        <div className="relative bg-slate-950 rounded-[40px] md:rounded-[60px] overflow-hidden p-12 md:p-24 text-center border border-slate-900 shadow-2xl">
+        <div className="relative bg-slate-950 rounded-3xl sm:rounded-[40px] md:rounded-[60px] overflow-hidden p-6 sm:p-12 md:p-24 text-center border border-slate-900 shadow-2xl">
           {/* Background Decorative Patterns */}
           <div className="absolute top-0 left-0 w-64 h-64 bg-blue-500/10 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2" />
           <div className="absolute bottom-0 right-0 w-80 h-80 bg-blue-500/10 rounded-full blur-[100px] translate-x-1/3 translate-y-1/3" />
@@ -27,7 +27,7 @@ export default function CultureSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="text-4xl md:text-6xl font-display font-black italic text-white mb-10 tracking-tight leading-tight"
+              className="text-3xl sm:text-4xl md:text-6xl font-display font-black italic text-white mb-10 tracking-tight leading-tight"
             >
               Where Tradition Meets Hospitality
             </motion.h2>

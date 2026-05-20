@@ -77,7 +77,7 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Slider Section */}
-      <section className="relative h-screen overflow-hidden bg-slate-900" id="hero">
+      <section className="relative min-h-[100svh] h-[100svh] overflow-hidden bg-slate-900" id="hero">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentCity.id}
@@ -100,9 +100,9 @@ export default function Home() {
           </motion.div>
         </AnimatePresence>
 
-        <div className="relative z-10 h-full w-full flex items-start px-4 sm:px-12 lg:px-24 pt-32 md:pt-48">
-          <div className="w-full flex flex-col lg:flex-row items-start justify-between gap-12 lg:gap-24">
-            <div className="max-w-2xl lg:text-left text-center">
+        <div className="relative z-10 h-full w-full flex items-start px-4 sm:px-12 lg:px-24 pt-24 pb-28 sm:pt-32 sm:pb-24 md:pt-48 md:pb-16">
+          <div className="w-full flex flex-col lg:flex-row items-start justify-between gap-8 sm:gap-12 lg:gap-24">
+            <div className="max-w-2xl w-full lg:text-left text-center">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentCity.id}
@@ -119,7 +119,7 @@ export default function Home() {
                   >
                     Explore Albania
                   </motion.span>
-                  <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-6 tracking-tighter drop-shadow-2xl uppercase leading-tight">
+                  <h2 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black text-white mb-6 tracking-tighter drop-shadow-2xl uppercase leading-tight">
                     {currentCity.name}
                   </h2>
                   <p className="text-lg md:text-xl text-white font-medium mb-10 max-w-2xl lg:mx-0 mx-auto drop-shadow-md leading-relaxed opacity-90">
@@ -140,29 +140,31 @@ export default function Home() {
               </AnimatePresence>
             </div>
 
-            <div className="w-full max-w-sm">
+            <div className="w-full max-w-sm mx-auto lg:mx-0 shrink-0">
               <BookingWidget currentThemeClass={currentThemeClass} />
             </div>
           </div>
         </div>
 
         {/* Slider Controls */}
-        <div className="absolute bottom-12 right-12 z-20 flex items-center space-x-4">
-          <div className="flex flex-col items-end mr-6">
+        <div className="absolute bottom-6 right-4 left-4 sm:left-auto sm:bottom-10 sm:right-10 md:bottom-12 md:right-12 z-20 flex items-center justify-end sm:justify-start space-x-3 sm:space-x-4 pb-[max(0.25rem,env(safe-area-inset-bottom))]">
+          <div className="flex flex-col items-end mr-3 sm:mr-6 shrink-0">
             <span className="text-white/50 text-[10px] font-black tracking-widest uppercase mb-1">Destination</span>
-            <span className="text-white text-xl font-black tracking-tighter">
+            <span className="text-base sm:text-xl md:text-2xl font-black tracking-tighter text-white">
               0{currentSlide + 1} <span className="opacity-30">/</span> 0{sliderCities.length}
             </span>
           </div>
           <button 
             onClick={prevSlide}
-            className="p-3 rounded-full border border-white/20 text-white hover:bg-white hover:text-slate-900 transition-all backdrop-blur-md"
+            type="button"
+            className="p-3 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full border border-white/20 text-white hover:bg-white hover:text-slate-900 transition-all backdrop-blur-md touch-manipulation"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
           <button 
             onClick={nextSlide}
-            className={`p-3 rounded-full bg-white text-slate-900 hover:text-white ${currentThemeClass} transition-all shadow-xl group`}
+            type="button"
+            className={`p-3 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-white text-slate-900 hover:text-white ${currentThemeClass} transition-all shadow-xl group touch-manipulation`}
           >
             <ChevronRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
           </button>
@@ -178,13 +180,13 @@ export default function Home() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-48 bg-[#fcfcfb] relative overflow-hidden" id="stats">
+      <section className="py-20 sm:py-32 md:py-40 lg:py-48 bg-[#fcfcfb] relative overflow-hidden" id="stats">
         {/* Artistic Background Elements */}
         <div className="absolute top-0 right-0 w-[50%] h-full bg-blue-50/30 -skew-x-12 translate-x-1/4 pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-100/20 blur-[100px] rounded-full pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="flex flex-col lg:flex-row items-center lg:items-end justify-between mb-32 gap-12 text-center lg:text-left">
+          <div className="flex flex-col lg:flex-row items-center lg:items-end justify-between mb-16 sm:mb-24 lg:mb-32 gap-8 sm:gap-12 text-center lg:text-left">
             <div className="max-w-2xl">
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
@@ -193,7 +195,7 @@ export default function Home() {
                 className="inline-flex items-center space-x-3 mb-8"
               >
               </motion.div>
-              <h3 className="text-5xl md:text-7xl font-display font-black text-slate-950 leading-[1.1] tracking-tight mb-0">
+              <h3 className="text-3xl sm:text-5xl md:text-7xl font-display font-black text-slate-950 leading-[1.1] tracking-tight mb-0">
                 A Journey Through <br /> 
                 <span style={{ color: 'var(--theme-accent, #2563eb)' }}>Albania</span>
               </h3>
@@ -252,7 +254,7 @@ export default function Home() {
                     
                     <div className="h-px w-8 bg-slate-100 group-hover:w-16 transition-all duration-500 mx-auto lg:mx-0" style={{ backgroundColor: 'var(--theme-accent, #2563eb)' }} />
                     
-                    <p className="text-sm text-slate-400 font-medium leading-relaxed max-w-[240px] opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-700">
+                    <p className="text-sm text-slate-400 font-medium leading-relaxed max-w-[240px] opacity-100 translate-y-0 lg:opacity-0 lg:translate-y-4 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 transition-all duration-700">
                       {stat.desc}
                     </p>
                   </div>
@@ -282,7 +284,7 @@ export default function Home() {
       </div>
 
       {/* Cities Section */}
-      <section className="py-32 bg-white" id="cities">
+      <section className="py-20 md:py-28 lg:py-32 bg-white" id="cities">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="max-w-3xl mx-auto mb-20">
             <h2 className="text-[10px] font-black uppercase tracking-[0.4em] mb-6" style={{ color: 'var(--theme-accent, #2563eb)' }}>

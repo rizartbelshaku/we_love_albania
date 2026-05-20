@@ -27,9 +27,9 @@ const SOLUTIONS = [
 
 export default function BusinessManagement() {
   return (
-    <section className="py-32 bg-white">
+    <section className="py-20 md:py-28 lg:py-32 bg-white">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-20">
+        <div className="text-center max-w-3xl mx-auto mb-12 md:mb-20">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -49,7 +49,7 @@ export default function BusinessManagement() {
           </motion.p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 lg:gap-16">
           {SOLUTIONS.map((item, index) => (
             <motion.div
               key={item.title}
@@ -71,17 +71,17 @@ export default function BusinessManagement() {
                 </div>
               </div>
 
-              <div className="p-10 flex flex-col flex-grow">
-                <div className="mb-8 flex items-center justify-between">
-                  <h3 className="text-3xl font-black text-slate-900 tracking-tight">
+              <div className="p-6 sm:p-8 md:p-10 flex flex-col flex-grow">
+                <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                  <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                     {item.title}
                   </h3>
-                  <div className="p-3 bg-blue-50 rounded-xl">
+                  <div className="p-3 bg-blue-50 rounded-xl shrink-0 self-start sm:self-auto">
                     {item.icon}
                   </div>
                 </div>
                 
-                <p className="text-slate-600 mb-10 text-lg font-medium leading-relaxed">
+                <p className="text-slate-600 mb-8 sm:mb-10 text-base sm:text-lg font-medium leading-relaxed">
                   {item.description}
                 </p>
 

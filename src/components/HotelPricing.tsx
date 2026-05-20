@@ -43,7 +43,7 @@ export default function HotelPricing() {
   };
 
   return (
-    <section className="py-32 bg-slate-50/50 overflow-hidden">
+    <section className="py-20 md:py-28 lg:py-32 bg-slate-50/50 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6 text-center md:text-left">
           <div>
@@ -77,7 +77,7 @@ export default function HotelPricing() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.05 }}
-              className="flex-none w-[280px] md:w-[320px] snap-start"
+              className="flex-none w-[85vw] max-w-[320px] sm:w-[280px] md:w-[320px] snap-start"
             >
               <Link to={`/hotels/${hotel.id}`} className="group cursor-pointer block">
                 {/* Image Container */}

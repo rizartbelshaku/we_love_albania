@@ -370,6 +370,16 @@ Tekst në anglisht; përshkrim produkte hospitality B2B.
 - `@keyframes float` + `.animate-float`
 - `.hide-scrollbar` — fsheh scrollbar në karusele
 
+### Mobile dhe responsive (2026)
+
+- **Viewport:** `viewport-fit=cover` në `index.html` për notch / safe area; `theme-color` për shfletues mobil.
+- **Trupi:** `overflow-x: clip` në `index.css` për të shmangur scroll horizontal nga elemente të gjerë.
+- **Navbar:** `padding-top: env(safe-area-inset-top)` që përmbajtja të mos futet nën status bar.
+- **Footer:** `padding-bottom` me `max(2rem, env(safe-area-inset-bottom))` për home indicator.
+- **MapSection:** nën `lg`, layout kolone me lartësi të lirë (jo `h-screen` i dyfishtë që fshte listën e qyteteve); `IntersectionObserver` me `root: null` në mobile dhe me kolonën scroll në desktop; markerat me sipërfaqe prekjeje më të madhe (`min 44px`).
+- **Hero Home:** `100svh`, kontrolle slider me margin nga buzët dhe safe area; tituj dhe stats me `py`/`text` më të përshtatshëm për ekrane të vogla; përshkrimet e statistikave të dukshme pa hover në mobile.
+- **Karusela (HotelPricing, PropertyTypes):** gjerësi kartash me `vw` + `max-w` për scroll horizontal të lexueshëm.
+
 ### Paleta e përgjithshme
 
 - Sfond kryesor: white / slate-50 / slate-900

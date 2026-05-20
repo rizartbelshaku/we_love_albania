@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer 
       style={{ backgroundColor: themeBg }} 
-      className="text-slate-300 pt-16 pb-8 transition-colors duration-700" 
+      className="text-slate-300 pt-16 pb-[max(2rem,env(safe-area-inset-bottom))] transition-colors duration-700" 
       id="footer"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
