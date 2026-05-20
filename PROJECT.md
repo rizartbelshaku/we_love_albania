@@ -301,7 +301,7 @@ we-love-albania/
 ### `MapSection.tsx`
 
 - Layout: majtas hartë 3D, djathtas scroll qytetesh
-- Imazh harte: `/src/assets/images/albania_stylized_3d_map_1779182790276.png`
+- Imazh harte: import nga `src/assets/images/albania_stylized_3d_map_1779182790276.png` (Vite e emeton në `dist/assets/` në prod)
 - `CITY_COORDS` — pozicione % për markerat (tirana, elbasan, vlora, saranda, gjirokaster, korca)
 - `IntersectionObserver` sinkronizon `activeCity` me scroll
 - Klik marker → scroll te seksioni i qytetit
