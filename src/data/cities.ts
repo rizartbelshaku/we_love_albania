@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import tepelenHeroImage from '../assets/images/Tepelen.jpg';
+
 export interface Attraction {
   name: string;
   description: string;
@@ -202,7 +204,7 @@ export const cities: CityData[] = [
     name: 'Tepelena',
     tagline: 'The Gate of the South',
     description: 'Tepelena is famous for its history, particularly as the birthplace of Ali Pasha of Tepelena. The city is surrounded by majestic mountains and is known for its pure mountain springs and the historic fortress.',
-    heroImage: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?q=80&w=1920&auto=format&fit=crop',
+    heroImage: tepelenHeroImage,
     gallery: [],
     attractions: [
       { name: 'Castle of Ali Pasha', description: 'A massive fortress with views over the Vjosa river.', image: 'https://images.unsplash.com/photo-1544084801-16ef23a632be?q=80&w=600&auto=format&fit=crop' }
